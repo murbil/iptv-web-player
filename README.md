@@ -29,8 +29,14 @@ gösterebilir; **Ek bilgi → Yine de çalıştır** ile devam edilir.
 
 ## Güncelleme yayınlamak
 
-`main` dalına yapılan her gönderimde GitHub Actions uygulamayı derler ve yeni bir sürüm yayınlar
-(`.github/workflows/release.yml`). Kullanıcılar bir sonraki açılışta güncellemeyi alır.
+Değişiklikleri commit ettikten sonra:
+
+```
+pwsh launcherelease.ps1
+```
+
+Betik kodu GitHub'a gönderir, uygulamayı derler ve yeni bir sürüm yayınlar. Kullanıcılar bir sonraki
+açılışta güncellemeyi alır.
 
 Bu yolla `server.js`, `public/` ve bağımlılıklar güncellenir. Başlatıcının kendisi (`launcher/Launcher.cs`)
 değiştiyse kullanıcıların yeni `RedbulIPTVPlayer.exe` dosyasını indirmesi gerekir.

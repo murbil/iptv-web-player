@@ -1,12 +1,13 @@
-# main dalına her gönderimde uygulamayı derler ve yeni bir sürüm yayınlar.
-# Kullanıcıların başlatıcısı açılışta "releases/latest" altındaki version.txt dosyasına bakar,
-# daha yeni bir sürüm varsa app.zip paketini indirip kurar.
+# Uygulamayı GitHub üzerinde derleyip sürüm yayınlar (Actions sekmesinden elle başlatılır).
+# Olağan yol yerelde "pwsh launcherelease.ps1" çalıştırmaktır; ikisi aynı sürüm numaralarını kullanır.
 name: Release
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      build:
+        description: Sürüm numarası (yayınlanmış en büyük v1.0.N + 1)
+        required: true
 
 permissions:
   contents: write
@@ -26,15 +27,15 @@ jobs:
 
       - name: Derle
         shell: pwsh
-        run: ./launcher/build.ps1 -Build ${{ github.run_number }}
+        run: ./launcher/build.ps1 -Build ${{ inputs.build }}
 
       - name: Sürümü yayınla
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "v1.0.${{ github.run_number }}"
+          gh release create "v1.0.${{ inputs.build }}"
           dist/RedbulIPTVPlayer.exe dist/app.zip dist/version.txt
           --target "${{ github.sha }}"
-          --title "Sürüm ${{ github.run_number }}"
+          --title "Sürüm ${{ inputs.build }}"
           --notes "İndir: RedbulIPTVPlayer.exe. Kurulu olanlar bir sonraki açılışta kendiliğinden güncellenir."
