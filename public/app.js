@@ -124,6 +124,47 @@ document.addEventListener('DOMContentLoaded', () => {
     const serverAddForm = document.getElementById('server-add-form');
     const serverNameInput = document.getElementById('server-name-input');
     const serverUrlInput = document.getElementById('server-url-input');
+    const serverHostInput = document.getElementById('server-host-input');
+    const serverUserInput = document.getElementById('server-user-input');
+    const serverPassInput = document.getElementById('server-pass-input');
+    const serverModeButtons = {
+        link: document.getElementById('server-mode-link'),
+        account: document.getElementById('server-mode-account')
+    };
+    const serverModeFields = {
+        link: document.getElementById('server-fields-link'),
+        account: document.getElementById('server-fields-account')
+    };
+    let serverAddMode = 'link';
+
+    // Ekleme yöntemi: M3U linki ya da kullanıcı adı/şifre. Aynı anda yalnızca biri etkin olur;
+    // gizlenen alanlar devre dışı bırakılır, böylece zorunlu alan denetimine ve gönderime girmez.
+    function setServerAddMode(mode) {
+        serverAddMode = mode;
+        Object.keys(serverModeFields).forEach(key => {
+            const active = key === mode;
+            serverModeButtons[key].classList.toggle('active', active);
+            serverModeButtons[key].setAttribute('aria-selected', String(active));
+            serverModeFields[key].hidden = !active;
+            serverModeFields[key].querySelectorAll('input').forEach(input => { input.disabled = !active; });
+        });
+    }
+    serverModeButtons.link.addEventListener('click', () => setServerAddMode('link'));
+    serverModeButtons.account.addEventListener('click', () => setServerAddMode('account'));
+
+    // Kullanıcı adı/şifre ile girilen bilgiden sağlayıcının standart M3U adresini üretir.
+    function buildAccountUrl() {
+        let host = serverHostInput.value.trim();
+        if (!/^https?:\/\//i.test(host)) host = 'http://' + host;
+        const base = new URL(host);
+        const params = new URLSearchParams({
+            username: serverUserInput.value.trim(),
+            password: serverPassInput.value,
+            type: 'm3u_plus',
+            output: 'mpegts'
+        });
+        return `${base.origin}/get.php?${params}`;
+    }
 
     let servers = { active: null, servers: [] };
     let refreshWatchTimer = null;
@@ -145,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="server-item">
                     <div class="server-item-text">
                         <span class="server-item-name">Henüz sunucu eklenmedi</span>
-                        <span class="server-item-host">IPTV sağlayıcınızın verdiği M3U adresini aşağıya ekleyin.</span>
+                        <span class="server-item-host">M3U linkinizi ya da sunucu adresi, kullanıcı adı ve şifrenizi aşağıya girin.</span>
                     </div>
                 </div>`;
             return;
@@ -281,6 +322,15 @@ document.addEventListener('DOMContentLoaded', () => {
         // İlk sunucu eklenirken liste de indirilir; bu sırada yükleniyor göstergesi açık kalır
         const isFirst = servers.servers.length === 0;
         const submitBtn = serverAddForm.querySelector('button[type="submit"]');
+        let url = serverUrlInput.value;
+        if (serverAddMode === 'account') {
+            try {
+                url = buildAccountUrl();
+            } catch (err) {
+                showToast('<i class="fa-solid fa-triangle-exclamation"></i> Sunucu adresi geçersiz');
+                return;
+            }
+        }
         submitBtn.disabled = true;
         if (isFirst) {
             serversModal.classList.add('hidden');
@@ -291,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const res = await fetch('/api/servers', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: serverNameInput.value, url: serverUrlInput.value })
+                body: JSON.stringify({ name: serverNameInput.value, url })
             });
             const data = await res.json();
             if (!res.ok) {
@@ -304,6 +354,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             serverNameInput.value = '';
             serverUrlInput.value = '';
+            serverHostInput.value = '';
+            serverUserInput.value = '';
+            serverPassInput.value = '';
             await fetchServers();
             if (data.activated) {
                 await reloadChannelData();

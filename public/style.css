@@ -1412,6 +1412,20 @@ kbd {
     border-color: var(--primary);
 }
 
+.server-mode-bar {
+    margin: 0;
+}
+
+.server-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.server-mode[hidden] {
+    display: none;
+}
+
 .server-add-form .action-btn {
     justify-content: center;
 }

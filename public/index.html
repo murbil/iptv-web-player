@@ -269,7 +269,18 @@
                 <form id="server-add-form" class="server-add-form">
                     <div class="popover-title">Yeni Sunucu Ekle</div>
                     <input type="text" id="server-name-input" placeholder="Ad (ör. Yedek Sunucu)" autocomplete="off" spellcheck="false">
-                    <input type="url" id="server-url-input" placeholder="M3U adresi (http://...get.php?...)" autocomplete="off" spellcheck="false" required>
+                    <div class="tab-bar server-mode-bar" role="tablist" aria-label="Sunucu ekleme yöntemi">
+                        <button type="button" class="tab-btn active" id="server-mode-link" role="tab" aria-selected="true"><i class="fa-solid fa-link"></i> M3U linki</button>
+                        <button type="button" class="tab-btn" id="server-mode-account" role="tab" aria-selected="false"><i class="fa-solid fa-user"></i> Kullanıcı adı / şifre</button>
+                    </div>
+                    <div class="server-mode" id="server-fields-link">
+                        <input type="url" id="server-url-input" placeholder="M3U adresi (http://...get.php?...)" autocomplete="off" spellcheck="false" required>
+                    </div>
+                    <div class="server-mode" id="server-fields-account" hidden>
+                        <input type="text" id="server-host-input" placeholder="Sunucu adresi (ör. http://ornek.com:8080)" autocomplete="off" spellcheck="false" required disabled>
+                        <input type="text" id="server-user-input" placeholder="Kullanıcı adı" autocomplete="off" spellcheck="false" required disabled>
+                        <input type="password" id="server-pass-input" placeholder="Şifre" autocomplete="off" required disabled>
+                    </div>
                     <button type="submit" class="action-btn"><i class="fa-solid fa-plus"></i> Ekle</button>
                 </form>
             </div>
