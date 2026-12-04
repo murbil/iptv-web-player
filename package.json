@@ -1,0 +1,14 @@
+{
+  "name": "iptv-web-player",
+  "version": "1.0.0",
+  "description": "Ultra fast & lightweight web-based IPTV player for large M3U playlists",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

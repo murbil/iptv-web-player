@@ -1,0 +1,40 @@
+# main dalına her gönderimde uygulamayı derler ve yeni bir sürüm yayınlar.
+# Kullanıcıların başlatıcısı açılışta "releases/latest" altındaki version.txt dosyasına bakar,
+# daha yeni bir sürüm varsa app.zip paketini indirip kurar.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Bağımlılıkları kur
+        run: npm ci --omit=dev
+
+      - name: Derle
+        shell: pwsh
+        run: ./launcher/build.ps1 -Build ${{ github.run_number }}
+
+      - name: Sürümü yayınla
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "v1.0.${{ github.run_number }}"
+          dist/RedbulIPTVPlayer.exe dist/app.zip dist/version.txt
+          --target "${{ github.sha }}"
+          --title "Sürüm ${{ github.run_number }}"
+          --notes "İndir: RedbulIPTVPlayer.exe. Kurulu olanlar bir sonraki açılışta kendiliğinden güncellenir."

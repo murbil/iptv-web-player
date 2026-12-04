@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0f19">
+    <title>Redbul IPTV Player</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Video Engine Libraries (HLS & MPEG-TS) -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation & Channel List -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-play"></i></div>
+                <div class="brand-text">
+                    <h2>Redbul IPTV <span>Player</span></h2>
+                    <span class="badge" id="total-channel-badge">Yükleniyor...</span>
+                </div>
+                <button class="icon-btn ghost sidebar-close" id="sidebar-close-btn" title="Listeyi Kapat" aria-label="Listeyi kapat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Server Selector -->
+            <div class="server-row">
+                <div class="category-wrapper server-wrapper">
+                    <i class="fa-solid fa-server category-icon"></i>
+                    <select id="server-select" aria-label="Sunucu">
+                        <option>Yükleniyor...</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                </div>
+                <button class="icon-btn" id="server-refresh-btn" title="Listeyi sunucudan yeniden indir" aria-label="Listeyi yenile">
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+                <button class="icon-btn" id="server-manage-btn" title="Sunucuları Yönet" aria-label="Sunucuları yönet">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+
+            <!-- Search -->
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Kanal, film veya dizi ara..." autocomplete="off" spellcheck="false">
+                <kbd class="search-hint" id="search-hint">/</kbd>
+                <button id="clear-search-btn" class="clear-btn hidden" title="Aramayı Temizle (Esc)" aria-label="Aramayı temizle"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Segmented Tabs -->
+            <div class="tab-bar" role="tablist">
+                <button class="tab-btn active" id="tab-all" role="tab"><i class="fa-solid fa-tv"></i> Tümü</button>
+                <button class="tab-btn" id="tab-fav" role="tab"><i class="fa-solid fa-star"></i> Favoriler <span class="count-pill" id="fav-count">0</span></button>
+                <button class="tab-btn" id="tab-recent" role="tab"><i class="fa-solid fa-clock-rotate-left"></i> Son</button>
+            </div>
+
+            <!-- Category Selector -->
+            <div class="category-wrapper">
+                <i class="fa-solid fa-layer-group category-icon"></i>
+                <select id="category-select" aria-label="Kategori">
+                    <option value="HEPSİ">Yükleniyor...</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <div class="list-meta">
+                <span id="result-info">&nbsp;</span>
+            </div>
+
+            <!-- Channel List -->
+            <div class="channel-list-container" id="channel-list-container">
+                <div id="loading-spinner" class="spinner-overlay">
+                    <div class="spinner"></div>
+                    <p>Yükleniyor...</p>
+                </div>
+                <div id="channel-list" class="channel-list"></div>
+                <div id="no-results" class="no-results hidden">
+                    <i class="fa-regular fa-face-meh"></i>
+                    <p id="no-results-text">Sonuç bulunamadı.</p>
+                </div>
+            </div>
+
+            <!-- Pagination Bar -->
+            <div class="pagination-bar">
+                <button id="prev-page-btn" class="page-btn" disabled title="Önceki Sayfa" aria-label="Önceki sayfa"><i class="fa-solid fa-chevron-left"></i></button>
+                <span id="page-info">1 / 1</span>
+                <button id="next-page-btn" class="page-btn" title="Sonraki Sayfa" aria-label="Sonraki sayfa"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <!-- Main Video Area -->
+        <main class="main-content">
+            <!-- Top Status Header -->
+            <header class="top-bar">
+                <button class="icon-btn menu-btn" id="sidebar-open-btn" title="Kanal Listesi" aria-label="Kanal listesini aç">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="current-channel-info">
+                    <div id="current-logo-box" class="current-logo-box">
+                        <i class="fa-solid fa-tv"></i>
+                    </div>
+                    <div class="channel-title-group">
+                        <div class="title-row">
+                            <h1 id="current-channel-name">Bir kanal seçin</h1>
+                            <button id="fav-toggle-btn" class="fav-toggle-btn" title="Favorilere Ekle/Çıkar" aria-label="Favori">
+                                <i class="fa-regular fa-star"></i>
+                            </button>
+                        </div>
+                        <div class="meta-row">
+                            <span class="group-tag" id="current-channel-group">Kategori yok</span>
+                            <span class="live-indicator"><span class="dot"></span> CANLI</span>
+                            <span id="buffer-health" class="buffer-tag" title="Tampon Bellek Durumu"><i class="fa-solid fa-database"></i> 0.0 sn</span>
+                            <button id="speed-tag" class="speed-tag" title="Bağlantı hızı — ayrıntılar için tıklayın (I)" aria-label="Bağlantı istatistikleri"><i class="fa-solid fa-gauge-high"></i> <span id="speed-tag-text">– Mbps</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="top-actions">
+                    <div class="settings-anchor">
+                        <button class="icon-btn" id="settings-btn" title="Oynatma Ayarları" aria-label="Oynatma ayarları" aria-expanded="false">
+                            <i class="fa-solid fa-sliders"></i>
+                        </button>
+                        <div class="popover hidden" id="settings-popover">
+                            <div class="popover-title">Oynatma Ayarları</div>
+
+                            <label class="setting-row" for="buffer-mode-select">
+                                <span class="setting-text">
+                                    <span class="setting-name"><i class="fa-solid fa-shield-halved"></i> Tampon Modu</span>
+                                    <span class="setting-desc">Canlı yayınlarda donma / gecikme dengesi</span>
+                                </span>
+                            </label>
+                            <div class="select-wrap">
+                                <select id="buffer-mode-select">
+                                    <option value="smooth" selected>Donma Önleyici (10 sn)</option>
+                                    <option value="balanced">Dengeli (5 sn)</option>
+                                    <option value="low">Düşük Gecikme (1 sn)</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-arrow"></i>
+                            </div>
+
+                            <div class="setting-row toggle-row">
+                                <span class="setting-text">
+                                    <span class="setting-name"><i class="fa-solid fa-route"></i> Stream Proxy</span>
+                                    <span class="setting-desc">Yayın açılmazsa açık tutun</span>
+                                </span>
+                                <label class="switch">
+                                    <input type="checkbox" id="proxy-mode-checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="icon-btn" id="btn-shortcuts" title="Klavye Kısayolları (?)" aria-label="Klavye kısayolları">
+                        <i class="fa-regular fa-keyboard"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Video Player Screen -->
+            <div class="player-wrapper" id="player-wrapper">
+                <video id="video-player" controls autoplay playsinline></video>
+
+                <div id="stats-panel" class="stats-panel hidden" aria-live="off">
+                    <div class="stats-header">
+                        <span><i class="fa-solid fa-gauge-high"></i> Bağlantı</span>
+                        <button id="stats-close-btn" class="icon-btn ghost" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div id="stats-verdict" class="stats-verdict">Ölçülüyor...</div>
+                    <dl id="stats-list" class="stats-list"></dl>
+                </div>
+
+                <div id="player-overlay" class="player-overlay">
+                    <div class="overlay-content">
+                        <div class="overlay-icon"><i class="fa-solid fa-play"></i></div>
+                        <h3>İzlemeye hazır</h3>
+                        <p>Listeden bir kanal, film veya dizi seçin.</p>
+                        <div class="overlay-hints">
+                            <span><kbd>/</kbd> ara</span>
+                            <span><kbd>↑</kbd><kbd>↓</kbd> kanal değiştir</span>
+                            <span><kbd>F</kbd> tam ekran</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="buffering-overlay" class="player-overlay buffering hidden">
+                    <div class="overlay-content">
+                        <div class="spinner large"></div>
+                        <h3 id="buffering-title">Yayın açılıyor...</h3>
+                        <p id="buffering-text">Bağlantı kuruluyor</p>
+                    </div>
+                </div>
+
+                <div id="error-overlay" class="player-overlay error hidden">
+                    <div class="overlay-content">
+                        <div class="overlay-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h3>Yayın yüklenemedi</h3>
+                        <p id="error-message">Yayın sunucusuna bağlanılamadı veya yayın formatı desteklenmiyor.</p>
+                        <div class="overlay-actions">
+                            <button id="retry-btn" class="action-btn"><i class="fa-solid fa-rotate-right"></i> Yeniden Dene</button>
+                            <button id="transcode-btn" class="action-btn secondary"><i class="fa-solid fa-wand-magic-sparkles"></i> FFmpeg ile Dönüştür</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Quick Controls Bar -->
+            <footer class="player-footer">
+                <div class="channel-navigation-btns">
+                    <button class="nav-btn" id="prev-channel-btn" title="Önceki Kanal (↑)"><i class="fa-solid fa-backward-step"></i><span class="btn-label">Önceki</span></button>
+                    <button class="nav-btn" id="next-channel-btn" title="Sonraki Kanal (↓)"><span class="btn-label">Sonraki</span><i class="fa-solid fa-forward-step"></i></button>
+                </div>
+
+                <div class="player-features">
+                    <button class="feature-btn" id="pip-btn" title="Resim içinde Resim (P)"><i class="fa-solid fa-clone"></i><span class="btn-label">PiP</span></button>
+                    <button class="feature-btn" id="aspect-btn" title="Görüntü Oranı (A)"><i class="fa-solid fa-crop-simple"></i><span class="btn-label" id="aspect-label">Sığdır</span></button>
+                    <button class="feature-btn" id="fullscreen-btn" title="Tam Ekran (F)"><i class="fa-solid fa-expand"></i><span class="btn-label">Tam Ekran</span></button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Shortcuts Modal -->
+    <div id="shortcuts-modal" class="modal hidden">
+        <div class="modal-content" role="dialog" aria-labelledby="shortcuts-title">
+            <div class="modal-header">
+                <h3 id="shortcuts-title"><i class="fa-regular fa-keyboard"></i> Klavye Kısayolları</h3>
+                <button id="close-modal-btn" class="icon-btn ghost" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcut-item"><span>Önceki / Sonraki kanal</span><span><kbd>↑</kbd> <kbd>↓</kbd></span></div>
+                <div class="shortcut-item"><span>10 sn geri / ileri sar</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+                <div class="shortcut-item"><span>Oynat / Duraklat</span><span><kbd>Space</kbd></span></div>
+                <div class="shortcut-item"><span>Aramaya odaklan</span><span><kbd>/</kbd></span></div>
+                <div class="shortcut-item"><span>Aramayı temizle</span><span><kbd>Esc</kbd></span></div>
+                <div class="shortcut-item"><span>Tam ekran</span><span><kbd>F</kbd></span></div>
+                <div class="shortcut-item"><span>Sesi aç / kapat</span><span><kbd>M</kbd></span></div>
+                <div class="shortcut-item"><span>Resim içinde resim</span><span><kbd>P</kbd></span></div>
+                <div class="shortcut-item"><span>Görüntü oranı</span><span><kbd>A</kbd></span></div>
+                <div class="shortcut-item"><span>Bağlantı istatistikleri</span><span><kbd>I</kbd></span></div>
+                <div class="shortcut-item"><span>Bu pencere</span><span><kbd>?</kbd></span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Servers Modal -->
+    <div id="servers-modal" class="modal hidden">
+        <div class="modal-content" role="dialog" aria-labelledby="servers-title">
+            <div class="modal-header">
+                <h3 id="servers-title"><i class="fa-solid fa-server"></i> Sunucular</h3>
+                <button id="close-servers-btn" class="icon-btn ghost" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="server-list" class="server-list"></div>
+                <form id="server-add-form" class="server-add-form">
+                    <div class="popover-title">Yeni Sunucu Ekle</div>
+                    <input type="text" id="server-name-input" placeholder="Ad (ör. Yedek Sunucu)" autocomplete="off" spellcheck="false">
+                    <input type="url" id="server-url-input" placeholder="M3U adresi (http://...get.php?...)" autocomplete="off" spellcheck="false" required>
+                    <button type="submit" class="action-btn"><i class="fa-solid fa-plus"></i> Ekle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

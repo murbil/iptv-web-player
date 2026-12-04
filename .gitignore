@@ -1,0 +1,13 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+launcher/obj/
+
+# Kullanıcıya özel veri: sunucu adreslerinde hesap bilgisi bulunur, depoya girmemeli
+servers.json
+*.m3u
+hls_cache/
+
+# Yedekler ve yerel araç ayarları
+*.bak
+.claude/
