@@ -1,25 +1,25 @@
 :root {
-    --bg-main: #0a0a0b;
-    --bg-sidebar: #111112;
-    --bg-elevated: #18181a;
-    --bg-card: #1c1c1f;
-    --bg-card-hover: #27272b;
+    --bg-main: #121212;
+    --bg-sidebar: #171717;
+    --bg-elevated: #1e1e1e;
+    --bg-card: #232323;
+    --bg-card-hover: #303030;
     --bg-active: rgba(255, 255, 255, 0.09);
-    --primary: #ff5a1f;
-    --on-primary: #140a05;
-    --primary-hover: #ff7442;
-    --primary-soft: rgba(255, 90, 31, 0.14);
-    --primary-glow: rgba(255, 90, 31, 0.28);
+    --primary: #da0037;
+    --on-primary: #ededed;
+    --primary-hover: #f0124b;
+    --primary-soft: rgba(218, 0, 55, 0.14);
+    --primary-glow: rgba(218, 0, 55, 0.28);
     --accent: #22c55e;
     --vod: #60a5fa;
     --mkv: #2dd4bf;
     --danger: #f43f5e;
     --warning: #f59e0b;
-    --text-main: #f3f3f3;
-    --text-muted: #a8a8ad;
-    --text-faint: #6e6e74;
+    --text-main: #ededed;
+    --text-muted: #a6a6a6;
+    --text-faint: #6f6f6f;
     --border-color: rgba(255, 255, 255, 0.07);
-    --border-strong: rgba(255, 255, 255, 0.12);
+    --border-strong: #444444;
     --radius: 10px;
     --radius-sm: 8px;
     --radius-xs: 6px;
@@ -362,7 +362,7 @@ select option {
 
 .channel-item.active {
     background: var(--bg-active);
-    border-color: rgba(255, 90, 31, 0.35);
+    border-color: rgba(218, 0, 55, 0.35);
 }
 
 .channel-item.active .channel-name {
@@ -381,7 +381,7 @@ select option {
     width: 40px;
     height: 40px;
     border-radius: 9px;
-    background: #141416;
+    background: #1b1b1b;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -410,7 +410,7 @@ select option {
     display: none;
     position: absolute;
     inset: 0;
-    background: rgba(17, 17, 18, 0.72);
+    background: rgba(23, 23, 23, 0.72);
     align-items: flex-end;
     justify-content: center;
     gap: 2px;
@@ -510,7 +510,7 @@ select option {
 .spinner-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(17, 17, 18, 0.75);
+    background: rgba(23, 23, 23, 0.75);
     backdrop-filter: blur(2px);
     display: flex;
     flex-direction: column;
@@ -630,7 +630,7 @@ select option {
     width: 46px;
     height: 46px;
     border-radius: 12px;
-    background: #141416;
+    background: #1b1b1b;
     border: 1px solid var(--border-color);
     display: flex;
     align-items: center;
@@ -718,7 +718,7 @@ select option {
 
 .group-tag {
     background: var(--primary-soft);
-    color: #ff9a70;
+    color: #ff5c80;
     max-width: 220px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -881,7 +881,7 @@ select option {
     position: absolute;
     cursor: pointer;
     inset: 0;
-    background-color: #3a3a3f;
+    background-color: #444444;
     transition: 0.2s;
     border-radius: 22px;
 }
@@ -935,7 +935,7 @@ video {
     inset: 0;
     background:
         radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.045), transparent 60%),
-        rgba(10, 10, 11, 0.94);
+        rgba(18, 18, 18, 0.94);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -970,7 +970,7 @@ video {
     align-items: center;
     justify-content: center;
     font-size: 1.4rem;
-    box-shadow: 0 0 0 8px rgba(255, 90, 31, 0.08);
+    box-shadow: 0 0 0 8px rgba(218, 0, 55, 0.08);
 }
 
 .overlay-icon .fa-play {
@@ -1464,7 +1464,7 @@ kbd {
     width: 280px;
     max-width: calc(100% - 24px);
     padding: 10px 14px 12px;
-    background: rgba(17, 17, 18, 0.88);
+    background: rgba(23, 23, 23, 0.88);
     backdrop-filter: blur(8px);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);

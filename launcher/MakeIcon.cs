@@ -1,4 +1,4 @@
-// Uygulama simgesini (icon.ico) üretir: turuncu zemin üzerinde koyu oynat üçgeni.
+// Uygulama simgesini (icon.ico) üretir: kırmızı zemin üzerinde açık renk oynat üçgeni.
 // build.ps1 tarafından, icon.ico yoksa derlenip çalıştırılır.
 
 using System;
@@ -70,7 +70,7 @@ static class MakeIcon
                 tile.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90);
                 tile.CloseFigure();
                 using (LinearGradientBrush fill = new LinearGradientBrush(rect,
-                    Color.FromArgb(255, 0xFF, 0x6A, 0x2E), Color.FromArgb(255, 0xF2, 0x4A, 0x12), 55f))
+                    Color.FromArgb(255, 0xE6, 0x0A, 0x42), Color.FromArgb(255, 0xC4, 0x00, 0x31), 55f))
                     g.FillPath(fill, tile);
             }
 
@@ -86,8 +86,8 @@ static class MakeIcon
                 new PointF(cx - w / 2, cy + h / 2)
             };
             using (GraphicsPath play = new GraphicsPath())
-            using (SolidBrush white = new SolidBrush(Color.FromArgb(255, 0x14, 0x0A, 0x05)))
-            using (Pen round = new Pen(Color.FromArgb(255, 0x14, 0x0A, 0x05), Math.Max(1f, s * 0.05f)))
+            using (SolidBrush white = new SolidBrush(Color.FromArgb(255, 0xED, 0xED, 0xED)))
+            using (Pen round = new Pen(Color.FromArgb(255, 0xED, 0xED, 0xED), Math.Max(1f, s * 0.05f)))
             {
                 round.LineJoin = LineJoin.Round;
                 play.AddPolygon(triangle);
