@@ -1,26 +1,27 @@
 :root {
-    --bg-main: #070a12;
-    --bg-sidebar: #0b0f19;
-    --bg-elevated: #111726;
-    --bg-card: #141b2c;
-    --bg-card-hover: #1a2338;
-    --bg-active: rgba(124, 92, 255, 0.14);
-    --primary: #7c5cff;
-    --primary-hover: #6a48f5;
-    --primary-soft: rgba(124, 92, 255, 0.16);
-    --primary-glow: rgba(124, 92, 255, 0.35);
+    --bg-main: #0a0a0b;
+    --bg-sidebar: #111112;
+    --bg-elevated: #18181a;
+    --bg-card: #1c1c1f;
+    --bg-card-hover: #27272b;
+    --bg-active: rgba(255, 255, 255, 0.09);
+    --primary: #ff5a1f;
+    --on-primary: #140a05;
+    --primary-hover: #ff7442;
+    --primary-soft: rgba(255, 90, 31, 0.14);
+    --primary-glow: rgba(255, 90, 31, 0.28);
     --accent: #22c55e;
     --vod: #60a5fa;
-    --mkv: #a78bfa;
+    --mkv: #2dd4bf;
     --danger: #f43f5e;
     --warning: #f59e0b;
-    --text-main: #e8ebf3;
-    --text-muted: #8b93a7;
-    --text-faint: #5b6378;
+    --text-main: #f3f3f3;
+    --text-muted: #a8a8ad;
+    --text-faint: #6e6e74;
     --border-color: rgba(255, 255, 255, 0.07);
     --border-strong: rgba(255, 255, 255, 0.12);
-    --radius: 14px;
-    --radius-sm: 10px;
+    --radius: 10px;
+    --radius-sm: 8px;
     --radius-xs: 6px;
     --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -90,14 +91,13 @@ button {
 .logo-icon {
     width: 38px;
     height: 38px;
-    background: linear-gradient(135deg, var(--primary), #c026d3);
+    background: var(--primary);
     border-radius: 11px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.95rem;
-    color: #fff;
-    box-shadow: 0 6px 18px var(--primary-glow);
+    color: var(--on-primary);
     flex-shrink: 0;
 }
 
@@ -237,7 +237,7 @@ button {
 
 .tab-btn.active {
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     box-shadow: 0 4px 12px var(--primary-glow);
 }
 
@@ -362,7 +362,7 @@ select option {
 
 .channel-item.active {
     background: var(--bg-active);
-    border-color: rgba(124, 92, 255, 0.35);
+    border-color: rgba(255, 90, 31, 0.35);
 }
 
 .channel-item.active .channel-name {
@@ -381,7 +381,7 @@ select option {
     width: 40px;
     height: 40px;
     border-radius: 9px;
-    background: #0e1322;
+    background: #141416;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -410,7 +410,7 @@ select option {
     display: none;
     position: absolute;
     inset: 0;
-    background: rgba(11, 15, 25, 0.72);
+    background: rgba(17, 17, 18, 0.72);
     align-items: flex-end;
     justify-content: center;
     gap: 2px;
@@ -476,7 +476,7 @@ select option {
 }
 
 .type-chip.vod { color: var(--vod); background: rgba(96, 165, 250, 0.12); }
-.type-chip.mkv { color: var(--mkv); background: rgba(167, 139, 250, 0.12); }
+.type-chip.mkv { color: var(--mkv); background: rgba(45, 212, 191, 0.12); }
 
 .star-btn {
     background: none;
@@ -510,7 +510,7 @@ select option {
 .spinner-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(11, 15, 25, 0.75);
+    background: rgba(17, 17, 18, 0.75);
     backdrop-filter: blur(2px);
     display: flex;
     flex-direction: column;
@@ -630,7 +630,7 @@ select option {
     width: 46px;
     height: 46px;
     border-radius: 12px;
-    background: #0e1322;
+    background: #141416;
     border: 1px solid var(--border-color);
     display: flex;
     align-items: center;
@@ -718,7 +718,7 @@ select option {
 
 .group-tag {
     background: var(--primary-soft);
-    color: #b4a3ff;
+    color: #ff9a70;
     max-width: 220px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -881,7 +881,7 @@ select option {
     position: absolute;
     cursor: pointer;
     inset: 0;
-    background-color: #2b3347;
+    background-color: #3a3a3f;
     transition: 0.2s;
     border-radius: 22px;
 }
@@ -934,8 +934,8 @@ video {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse at 50% 40%, rgba(124, 92, 255, 0.12), transparent 60%),
-        rgba(7, 10, 18, 0.94);
+        radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.045), transparent 60%),
+        rgba(10, 10, 11, 0.94);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -970,7 +970,7 @@ video {
     align-items: center;
     justify-content: center;
     font-size: 1.4rem;
-    box-shadow: 0 0 0 8px rgba(124, 92, 255, 0.06);
+    box-shadow: 0 0 0 8px rgba(255, 90, 31, 0.08);
 }
 
 .overlay-icon .fa-play {
@@ -1023,7 +1023,7 @@ video {
     background: var(--primary);
     border: 1px solid var(--primary);
     border-radius: var(--radius-sm);
-    color: #fff;
+    color: var(--on-primary);
     font-weight: 500;
     font-size: 0.86rem;
     display: inline-flex;
@@ -1464,7 +1464,7 @@ kbd {
     width: 280px;
     max-width: calc(100% - 24px);
     padding: 10px 14px 12px;
-    background: rgba(11, 15, 25, 0.88);
+    background: rgba(17, 17, 18, 0.88);
     backdrop-filter: blur(8px);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);

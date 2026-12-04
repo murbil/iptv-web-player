@@ -623,7 +623,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (typeInfo.isMkv) {
                 liveIndicatorEl.innerHTML = `<i class="fa-solid fa-film"></i> MKV`;
                 liveIndicatorEl.style.color = 'var(--mkv)';
-                liveIndicatorEl.style.background = 'rgba(167, 139, 250, 0.12)';
+                liveIndicatorEl.style.background = 'rgba(45, 212, 191, 0.12)';
             } else if (typeInfo.isVOD) {
                 liveIndicatorEl.innerHTML = `<i class="fa-solid fa-film"></i> VOD`;
                 liveIndicatorEl.style.color = 'var(--vod)';
